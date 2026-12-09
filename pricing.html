@@ -1688,18 +1688,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var priceEls = document.querySelectorAll('.pricing-card-price[data-plan]');
   if (!priceEls.length) return;
 
-  // ---- Cache keys (namespaced separately from the first page's keys) ----
   var RATES_CACHE_KEY = 'ndovesha_pricing_rates_usd';
   var RATES_TIMESTAMP_KEY = 'ndovesha_pricing_rates_ts';
   var USER_CURRENCY_KEY = 'ndovesha_pricing_user_currency';
   var MANUAL_OVERRIDE_KEY = 'ndovesha_pricing_currency_override';
   var CACHE_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-  // Fallback USD/KES rate used only if every geolocation + rate lookup fails.
   var FALLBACK_KES_PER_USD = 129.2;
 
-  // ---- Country -> currency map (used only if a provider returns a bare
-  // country code instead of a currency code directly) ----
   var COUNTRY_CURRENCY_MAP = {
     US:'USD', CA:'CAD', MX:'MXN', BR:'BRL', AR:'ARS', CL:'CLP', CO:'COP', PE:'PEN',
     DE:'EUR', FR:'EUR', IT:'EUR', ES:'EUR', NL:'EUR', BE:'EUR', AT:'EUR', PT:'EUR',
@@ -1713,8 +1709,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     CI:'XOF', CM:'XAF', AU:'AUD', NZ:'NZD'
   };
 
-  // ---- Hardcoded fallback rates (base USD), same style as the first page's
-  // table. Only used if every live exchange-rate API fails. ----
   var FALLBACK_RATES_USD = {
     USD: 1, KES: 129.2, EUR: 0.92, GBP: 0.79, CAD: 1.36, MXN: 17.20, BRL: 5.05,
     ARS: 365.50, CLP: 890.00, COP: 4050.00, PEN: 3.75, CHF: 0.88, SEK: 10.50,
@@ -1730,64 +1724,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   };
 
   // ---------------------------------------------------------------------
-  // Geolocation: cascade through several free IP-geolocation APIs, then
-  // fall back to the browser's locale if all of them fail.
+  // Geolocation: country lookups with timeouts, then the device time zone.
   // ---------------------------------------------------------------------
-  function getBrowserLocaleCurrency() {
-    var locale = navigator.language || navigator.userLanguage || 'en-US';
-    var countryCode = locale.includes('-') ? locale.split('-')[1].toUpperCase() : 'US';
-    return COUNTRY_CURRENCY_MAP[countryCode] || 'USD';
+  function lookupCountry(url, field) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 2500);
+    return fetch(url, { signal: ctrl.signal, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!/^[A-Z]{2}$/.test(d[field])) throw new Error('No country');
+        return d[field];
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function getTimezoneCurrency() {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return { 'Africa/Nairobi': 'KES', 'Europe/London': 'GBP' }[tz] || 'USD';
   }
 
   function getUserCurrency() {
-    // 1) ipapi.co — returns a currency code directly
-    return fetch('https://ipapi.co/json/', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .then(function (data) {
-        if (data && data.currency) return data.currency;
-        return Promise.reject();
-      })
-      .catch(function () {
-        // 2) ipapi.is — returns a country code, map it to a currency
-        return fetch('https://api.ipapi.is/', { cache: 'no-cache' })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (data) {
-            var cc = data && data.location && data.location.country_code;
-            if (cc && COUNTRY_CURRENCY_MAP[cc]) return COUNTRY_CURRENCY_MAP[cc];
-            return Promise.reject();
-          });
-      })
-      .catch(function () {
-        // 3) ipinfo.io — returns a country code
-        return fetch('https://ipinfo.io/json', { cache: 'no-cache' })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (data) {
-            if (data && data.country && COUNTRY_CURRENCY_MAP[data.country]) {
-              return COUNTRY_CURRENCY_MAP[data.country];
-            }
-            return Promise.reject();
-          });
-      })
-      .catch(function () {
-        // 4) geolocation-db.com — returns a country code
-        return fetch('https://geolocation-db.com/json/', { cache: 'no-cache' })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (data) {
-            if (data && data.country_code && COUNTRY_CURRENCY_MAP[data.country_code]) {
-              return COUNTRY_CURRENCY_MAP[data.country_code];
-            }
-            return Promise.reject();
-          });
-      })
-      .catch(function () {
-        // 5) Final fallback: browser locale (least reliable, but offline-safe)
-        return getBrowserLocaleCurrency();
-      });
+    return lookupCountry('https://api.country.is/', 'country')
+      .catch(function () { return lookupCountry('https://ipwho.is/', 'country_code'); })
+      .catch(function () { return lookupCountry('https://ipapi.co/json/', 'country_code'); })
+      .then(function (cc) { return COUNTRY_CURRENCY_MAP[cc] || 'USD'; })
+      .catch(getTimezoneCurrency);
   }
 
   // ---------------------------------------------------------------------
-  // Exchange rates: cascade through several free rate APIs (base USD),
-  // cache for 24h in localStorage, and fall back to a hardcoded table.
+  // Exchange rates (base USD), cached 24h, hardcoded table as last resort.
   // ---------------------------------------------------------------------
   function getExchangeRatesUsd() {
     try {
@@ -1817,7 +1782,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
           .then(function (data) {
             if (data && data.rates) {
-              data.rates.USD = 1; // frankfurter omits the base currency itself
+              data.rates.USD = 1;
               return cacheAndReturn(data.rates);
             }
             return Promise.reject();
@@ -1838,21 +1803,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   // ---------------------------------------------------------------------
-  // Formatting + rendering (kept from the original page's approach)
+  // Formatting + rendering
   // ---------------------------------------------------------------------
   function periodMultiplier() {
-    // Monthly view: show the plan's monthly price as-is (x1).
-    // Annual view: show the full YEARLY total — monthly price x 12 months,
-    // with the 15% annual discount applied to that total. This is
-    // deliberately NOT "monthly price x 0.85" (that would just be a
-    // discounted monthly rate); it's the actual amount billed for the year.
+    // Annual view shows the full yearly total with the 15% discount applied.
     return window.ndoveshaBillingPeriod === 'annual' ? (12 * (1 - ANNUAL_DISCOUNT)) : 1;
   }
 
   function formatUSD(baseKes, kesPerUsd) {
     var usd = (baseKes * periodMultiplier()) / kesPerUsd;
     try {
-      return new Intl.NumberFormat(undefined, {
+      return new Intl.NumberFormat('en-US', {
         style: 'currency', currency: 'USD',
         maximumFractionDigits: usd > 0 && usd < 10 ? 2 : 0
       }).format(usd);
@@ -1868,12 +1829,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   function formatLocal(baseKes, currency, kesPerUsd, usdPerCurrencyUnit) {
-    // baseKes -> USD -> target currency, pivoting through the USD rate table
     var usd = (baseKes * periodMultiplier()) / kesPerUsd;
     var converted = usd * usdPerCurrencyUnit;
     try {
       return new Intl.NumberFormat(undefined, {
-        style: 'currency', currency: currency, maximumFractionDigits: 0
+        style: 'currency', currency: currency,
+        maximumFractionDigits: converted > 0 && converted < 10 ? 2 : 0
       }).format(converted);
     } catch (e) {
       return currency + ' ' + Math.round(converted).toLocaleString();
@@ -1887,10 +1848,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el.classList.add('price-swap');
     el.textContent = text;
     if (periodSpan) {
-      // FIX: a <wbr> here gives the browser a clean place to wrap if the
-      // line ever runs long (e.g. a converted currency + "/year"), so it
-      // wraps the whole suffix onto its own line instead of splitting a
-      // word like "/year" into "/ye" + "ar".
       el.appendChild(document.createElement('wbr'));
       el.appendChild(periodSpan);
     }
@@ -1930,15 +1887,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Main flow
   // ---------------------------------------------------------------------
 
-  // 1) Show USD immediately with the fallback rate — no flicker/delay.
+  // 1) Show USD immediately, then switch to the visitor's currency once known.
   showUSD(FALLBACK_KES_PER_USD);
 
   var settled = false;
-  var liveRates = null; // USD-based rate table once resolved
-  var targetCurrency = null; // resolved currency to settle on
+  var liveRates = null;
+  var targetCurrency = null;
 
-  // Respect a currency the visitor previously picked manually, if you add
-  // a selector UI later (mirrors the first page's override behavior).
   var manualOverride = null;
   try {
     if (localStorage.getItem(MANUAL_OVERRIDE_KEY) === 'true') {
@@ -1946,13 +1901,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   } catch (e) { /* ignore */ }
 
-  // 2) Refine the USD figure with a live rate as soon as it's available.
+  // Refine the USD figure with a live rate while detection is still running.
   getExchangeRatesUsd().then(function (rates) {
     liveRates = rates;
     if (!settled && rates.KES) showUSD(rates.KES);
+    else if (settled) settleOnBestGuess();
   });
 
-  // 3) Resolve which currency to settle on: manual override > geolocation.
+  // 2) Resolve the currency: manual override > geolocation.
   var currencyLookup = manualOverride
     ? Promise.resolve(manualOverride)
     : getUserCurrency().then(function (currency) {
@@ -1960,10 +1916,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         return currency;
       });
 
-  currencyLookup.then(function (currency) { targetCurrency = currency; });
+  currencyLookup.then(function (currency) {
+    targetCurrency = currency;
+    if (settled) settleOnBestGuess(); // late answer: correct the display
+  });
 
-  // 4) After a short delay, land on whatever we know right now, then
-  //    correct once both the rates and the geolocation calls resolve.
+  // 3) Switch from dollars to the visitor's currency.
   function settleOnBestGuess() {
     settled = true;
     var rates = liveRates || FALLBACK_RATES_USD;
@@ -1977,24 +1935,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
   }
 
+  // Dollars are shown for 3 seconds, then prices switch to the visitor's
+  // currency. If detection has not answered by then, the device time zone
+  // decides, and the display is corrected if the lookup answers later.
+  var DOLLAR_DISPLAY_MS = 3000;
   setTimeout(function () {
-    Promise.all([
-      getExchangeRatesUsd().then(function (r) { liveRates = r; return r; }),
-      currencyLookup
-    ]).then(function () {
-      settleOnBestGuess();
-    }).catch(settleOnBestGuess);
-  }, 2000);
-
-  // Expose a re-render hook so the Monthly/Annual toggle can refresh
-  // prices immediately using whatever currency has already been resolved.
-  window.ndoveshaRenderPrices = function () {
-    if (!settled) return; // still on the initial fallback pass, nothing to redo yet
+    if (!targetCurrency) targetCurrency = getTimezoneCurrency();
     settleOnBestGuess();
+  }, DOLLAR_DISPLAY_MS);
+
+  // Hook used by the Monthly/Annual toggle.
+  window.ndoveshaRenderPrices = function () {
+    if (settled) settleOnBestGuess();
+    else showUSD((liveRates && liveRates.KES) || FALLBACK_KES_PER_USD);
   };
 
-  // Optional: expose a manual-currency setter for a future selector UI,
-  // mirroring the first page's debug/override hooks.
+  // Optional manual-currency setter for a future selector UI.
   window.setPricingCurrency = function (currency) {
     try {
       localStorage.setItem(USER_CURRENCY_KEY, currency);
