@@ -64,18 +64,19 @@ img { max-width: 100%; display: block; }
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
 /* ============================================================
-   SECTION BACKGROUND ORDER (alternating white / light grey)
-   1   Hero ............... white
-   2   Workshop ........... grey
-   3   Hire ............... white
-   4   Social ............. grey
-   5   Built with Ndovesha  white
-   6   Shift .............. grey
-   7   Reviews ............ white
-   8   Tutorial ........... grey
-   9   FAQ ................ white
-   10  Footer links ....... grey
-   11  Site footer ........ white
+   SECTION BACKGROUND ORDER (strict white / light grey alternation)
+   1   Hero (incl. trusted logos) white
+   2   Hire ............... grey
+   3   Social ............. white
+   4   Built with Ndovesha  grey
+   5   Shift .............. white
+   6   Reviews ............ grey
+   7   Tutorial ........... white
+   8   FAQ ................ grey
+   9   Footer links ....... white
+   10  Site footer ........ grey
+   (The actual colours are applied in the "DEFINED SECTION BACKGROUNDS"
+   block near the end of this file.)
 ============================================================ */
 
 /* ============================================================
@@ -523,7 +524,7 @@ h3,
 /* ---------- Demo: mini Ndovesha app ---------- */
 .ndl-demo {
   position: relative; z-index: 1;
-  max-width: 940px; margin: 88px auto 0; padding: 0 24px 120px;
+  max-width: 940px; margin: 88px auto 0; padding: 0 24px 64px;
 }
 .ndl-glow {
   position: absolute; left: 50%; top: 42%; width: 980px; height: 980px; max-width: 160%;
@@ -795,7 +796,7 @@ h3,
 }
 @media (max-width: 900px) {
   .ndl-copy { padding-top: 48px; }
-  .ndl-demo { margin-top: 72px; padding-bottom: 88px; }
+  .ndl-demo { margin-top: 72px; padding-bottom: 48px; }
 }
 @media (max-width: 640px) {
   .ndl-primary, .ndl-secondary { width: 100%; justify-content: center; }
@@ -814,8 +815,8 @@ h3,
   .ndl-primary:hover { transform: none; }
 }
 /* ============================================================
-   1b. TRUSTED BRANDS: one continuous two-row loop — white
-   (continues straight on from the hero)
+   1b. TRUSTED BRANDS: part of the hero (sits inside .ndl, white)
+   One continuous two-row loop.
    Row 1 glides right to left; a logo that leaves on the left is moved
    into row 2 on the left. Row 2 glides left to right; a logo that leaves
    on the right is moved back into row 1 on the right. Each logo exists
@@ -824,8 +825,10 @@ h3,
    visual size. Pauses on hover.
 ============================================================ */
 .trusted-section {
+  position: relative;
+  z-index: 1;
   padding: 0 0 var(--section-py);
-  background: var(--white);
+  background: transparent;
 }
 
 .trusted-label {
@@ -903,113 +906,13 @@ h3,
 @media (prefers-reduced-motion: reduce) {
   .trusted-marquee { -webkit-mask-image: none; mask-image: none; }
 }
-/* ============================================================
-   2. IN-PERSON WORKSHOP SECTION — grey
-============================================================ */
-.workshop-section {
-  background: var(--light-grey);
-  padding: var(--section-py) 0;
-}
-
-.workshop-inner {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.workshop-section .workshop-heading {
-  font-family: 'Ubuntu', sans-serif;
-  font-weight: 800;
-  font-size: var(--heading-size);
-  line-height: 1.1;
-  color: var(--primary);
-  margin-bottom: 28px;
-  white-space: normal;
-  text-align: center;
-}
-.workshop-heading-line {
-  display: inline-block;
-  white-space: nowrap;
-}
-.gold-in-person {
-  color: var(--gold);
-  display: inline;
-  white-space: nowrap;
-}
-
-.workshop-sub {
-  font-size: clamp(1.08rem, 1.9vw, 1.28rem);
-  color: var(--text-light);
-  max-width: 560px;
-  margin: 0 auto 48px;
-  line-height: 1.6;
-}
-
-/* "You bring the business | You bring the problem | We bring the AI" */
-.workshop-tagline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin: 0 auto 44px;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  font-weight: var(--font-bold);
-  line-height: 1.3;
-  color: var(--primary);
-}
-
-.workshop-tagline-item {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  white-space: nowrap;
-}
-
-/* Gold divider before the 2nd and 3rd phrases */
-.workshop-tagline-item + .workshop-tagline-item::before {
-  content: '';
-  width: 2px;
-  height: 1.2em;
-  background: var(--gold);
-  border-radius: 2px;
-}
-
-/* Punchline in gold */
-.workshop-tagline-ai { color: var(--gold); }
-
-@media (max-width: 768px) {
-  .workshop-sub { margin-bottom: 32px; }
-  .workshop-tagline {
-    flex-direction: column;
-    gap: 6px;
-  }
-  .workshop-tagline-item + .workshop-tagline-item::before {
-    display: none;
-  }
-}
-
-.workshop-cta-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-@media (max-width: 480px) {
-  .workshop-heading { white-space: normal; }
-  .workshop-heading-line { white-space: normal; }
-  .workshop-cta-row { flex-direction: column; width: 100%; }
-  .workshop-cta-row .btn { width: 100%; }
-}
 
 /* ============================================================
    3. HIRE / AI COWORKERS — white
 ============================================================ */
 .hire-section {
   padding: var(--section-py) 0;
-  background: var(--white);
+  background: var(--light-grey);
 }
 
 .hire-heading-wrap {
@@ -1215,7 +1118,7 @@ h3,
 ============================================================ */
 .social-section {
   padding: var(--section-py) 0;
-  background: var(--light-grey);
+  background: var(--white);
 }
 
 .social-heading-wrap {
@@ -1479,7 +1382,7 @@ h3,
 ============================================================ */
 .built-section {
   padding: var(--section-py) 0;
-  background: var(--white);
+  background: var(--light-grey);
   overflow: hidden;   /* never causes sideways page scroll */
 }
 
@@ -1732,7 +1635,7 @@ h3,
 
 .shift-section {
     width: 100%;
-    background: var(--light-grey);
+    background: var(--white);
     padding: var(--section-py) 24px;
 
     /* section colours: "without" = soft red, "with" = soft gold */
@@ -1968,7 +1871,7 @@ h3,
 ============================================================ */
 .reviews-section {
   padding: var(--section-py) 0;
-  background: var(--white);
+  background: var(--light-grey);
 }
 
 .reviews-heading-wrap {
@@ -2121,7 +2024,7 @@ h3,
 ============================================================ */
 .tutorial-section {
   padding: var(--section-py) 0;
-  background: var(--light-grey);
+  background: var(--white);
 }
 
 .tutorial-heading-wrap {
@@ -2539,38 +2442,50 @@ h3,
 
 /* ============================================================
    DEFINED SECTION BACKGROUNDS
-   White sections are pure white; grey sections use a very light,
-   neutral grey; a thin line marks every boundary so each section
-   reads as its own band. To change the grey, edit --section-grey.
+   Strict white / grey alternation, starting with a white hero.
+   The trusted-logos strip is part of the hero, so it has no
+   background or border of its own.
+   To change the grey, edit --section-grey.
 
-   Order: Hero (white), Workshop (grey), Hire (white), Social (grey),
-   Built (white), Shift (grey), Reviews (white), Tutorial (grey),
-   FAQ (white), Footer links (grey), Site footer (white).
+   Order on the page:
+   1  Hero (incl. trusted logos) white
+   2  Hire (AI coworkers) ....... grey
+   3  Social autopilot .......... white
+   4  Built with Ndovesha ....... grey
+   5  Shift (old vs new) ........ white
+   6  Reviews ................... grey
+   7  Tutorial videos ........... white
+   8  FAQ ....................... grey
+   9  Footer links .............. white
+   10 Site footer ............... grey
 ============================================================ */
 :root {
-  --section-grey: #F8F9FB;   /* lighter grey (was #F0F2F5) */
-  --section-line: #E9ECF1;   /* softer boundary line (was #DDE1E7) */
+  --section-grey: #F8F9FB;
+  --section-line: #E9ECF1;
 }
 
-/* white: hero, hire, built, reviews, faq, site footer */
-.ndl, .hire-section, .built-section, .reviews-section, .faq-section, .site-footer {
+/* white */
+.ndl, .social-section, .shift-section, .tutorial-section, .footer-links-section {
   background: var(--white);
 }
-/* grey: workshop, social, shift, tutorial, footer links */
-.workshop-section, .social-section, .shift-section, .tutorial-section, .footer-links-section {
+
+/* grey */
+.hire-section, .built-section, .reviews-section, .faq-section, .site-footer {
   background: var(--section-grey);
 }
-/* boundary line at the top of every section after the hero */
-.workshop-section, .hire-section, .social-section, .built-section, .shift-section,
+
+/* thin boundary line at the top of every section after the hero */
+.hire-section, .social-section, .built-section, .shift-section,
 .reviews-section, .tutorial-section, .faq-section, .footer-links-section, .site-footer {
   border-top: 1px solid var(--section-line);
 }
+
 /* keep dividers inside sections visible against their background */
 .faq-item { border-bottom-color: var(--section-line); }
 .footer-bottom-row { border-top-color: var(--section-line); }
 
-/* the footer is now white, so give the social buttons a light fill to stay visible */
-.footer-social-btn { background: var(--section-grey); }
+/* the footer is grey now, so the social buttons get a white fill to stay visible */
+.footer-social-btn { background: var(--white); }
 
 /* ============================================================
    MOBILE HORIZONTAL-SCROLL FIX
