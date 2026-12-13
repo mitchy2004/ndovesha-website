@@ -704,9 +704,66 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       margin-top: 1px;
     }
 
+    /* Credits breakdown table (inside "How credits work" modal) */
+    .credits-table-wrap {
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .credits-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .credits-table th,
+    .credits-table td {
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .credits-table thead th {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 800;
+      white-space: nowrap;
+      border-bottom: none;
+    }
+
+    .credits-table thead th:first-child,
+    .credits-table tbody th {
+      text-align: left;
+    }
+
+    .credits-table tbody th {
+      background: var(--light-grey);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .credits-table tbody td {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .credits-table tbody tr:last-child th,
+    .credits-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
     @media (max-width: 560px) {
       .credits-modal-grid {
         grid-template-columns: 1fr;
+      }
+
+      .credits-table th,
+      .credits-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
       }
     }
 
@@ -972,13 +1029,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Complete Feature List -->
     <div class="pricing-feature-list-wrap">
-      <button class="pricing-feature-list-btn" id="featureListBtn">Complete feature list <i class="fas fa-chevron-up"></i></button>
+      <button class="pricing-feature-list-btn" id="featureListBtn">Hide feature list <i class="fas fa-chevron-down"></i></button>
     </div>
   </div>
 </section>
 
 <!-- Feature Tables Section -->
-<section class="pricing-tables-section" id="tablesSection">
+<section class="pricing-tables-section active" id="tablesSection">
   <div class="container">
 
     <!-- USAGE TABLE -->
@@ -1436,6 +1493,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Credits are the operational cost of running your AI department. Each Worker consumes credits based on the capability deployed—light tasks cost less, full campaigns cost more.
       </div>
 
+      <div class="credits-table-wrap">
+        <table class="credits-table">
+          <thead>
+            <tr>
+              <th scope="col">Credits</th>
+              <th scope="col">1,000</th>
+              <th scope="col">2,500</th>
+              <th scope="col">4,500</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Total Images</th>
+              <td>25</td>
+              <td>62</td>
+              <td>112</td>
+            </tr>
+            <tr>
+              <th scope="row">Total Videos</th>
+              <td>12</td>
+              <td>31</td>
+              <td>56</td>
+            </tr>
+            <tr>
+              <th scope="row">Total Software</th>
+              <td>5</td>
+              <td>12</td>
+              <td>22</td>
+            </tr>
+            <tr>
+              <th scope="row">Total Presentations</th>
+              <td>10</td>
+              <td>25</td>
+              <td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">Total Landing Pages</th>
+              <td>10</td>
+              <td>25</td>
+              <td>45</td>
+            </tr>
+            <tr>
+              <th scope="row">Total Websites</th>
+              <td>6</td>
+              <td>16</td>
+              <td>30</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="credits-modal-grid">
         <div class="credits-item">
           <span class="credits-item-icon">💬</span>
@@ -1446,31 +1554,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="credits-item-icon">📝</span>
           <span class="credits-item-label">Caption</span>
           <span class="credits-item-value">3</span>
-        </div>
-        <div class="credits-item">
-          <span class="credits-item-icon">🖼️</span>
-          <span class="credits-item-label">Image</span>
-          <span class="credits-item-value">40</span>
-        </div>
-        <div class="credits-item">
-          <span class="credits-item-icon">📊</span>
-          <span class="credits-item-label">Presentation</span>
-          <span class="credits-item-value">100</span>
-        </div>
-        <div class="credits-item">
-          <span class="credits-item-icon">🚀</span>
-          <span class="credits-item-label">Landing Page</span>
-          <span class="credits-item-value">100</span>
-        </div>
-        <div class="credits-item">
-          <span class="credits-item-icon">🌐</span>
-          <span class="credits-item-label">Full Website</span>
-          <span class="credits-item-value">150</span>
-        </div>
-        <div class="credits-item credits-item-full">
-          <span class="credits-item-icon">🎬</span>
-          <span class="credits-item-label">Video</span>
-          <span class="credits-item-value">80</span>
         </div>
       </div>
 
