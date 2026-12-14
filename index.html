@@ -966,7 +966,10 @@ html{-webkit-tap-highlight-color:transparent}
 .hero h1{text-transform:none;font-size:var(--fs-h2-s);font-weight:700;line-height:1.08;letter-spacing:-.025em}
 .hero h1 .ln{white-space:normal;text-wrap:balance}
 .hero .lede{margin-top:max(18px,calc(var(--k) * 1.7))}
-.hero .lede-2{display:block}
+/* "No coding required / No expertise needed / No experience needed": a short list in the same deep blue as the titles (--blue), with the same gold tick used in the coworker lists */
+.hero .lede-points{list-style:none;margin:max(12px,calc(var(--k) * 1.1)) 0 0;padding:0;display:grid;justify-items:start;gap:.5em;width:max-content;max-width:100%;color:var(--blue);font-size:var(--fs-p);font-weight:500;line-height:1.5}
+.hero .lede-points li{display:flex;align-items:center;gap:12px;text-align:left;color:var(--blue)}
+.hero .lede-points li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003366' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* ---------- 3. Problem -> coworker: the pasted list ---------- */
 .problem .pairs{list-style:none;margin:0 auto;padding:0;max-width:1000px;display:grid;gap:15px}
@@ -1223,7 +1226,7 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
     <!-- Right Buttons -->
     <div class="nav-right">
              <a href="https://chat.ndovesha.ai/login" class="btn-login">Log In</a>
-      <a href="https://chat.ndovesha.ai/signup" class="btn-cta">Start for Free</a>
+      <a href="https://chat.ndovesha.ai/signup" class="btn-cta">Get Started</a>
     </div>
 
     <!-- Mobile Menu Button -->
@@ -1263,7 +1266,7 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
       </div>
 
              <a href="https://chat.ndovesha.ai/login" class="btn-login">Log In</a>
-      <a href="https://chat.ndovesha.ai/signup" class="btn-cta">Start for Free</a>
+      <a href="https://chat.ndovesha.ai/signup" class="btn-cta">Get Started</a>
     </div>
   </div>
 </nav>
@@ -1278,10 +1281,15 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
       <span class="ln rise" style="--d:0">Build More. Create More.</span>
       <span class="ln gold rise" style="--d:1">Grow More.</span>
     </h1>
-    <p class="lede rise" style="--d:2">Websites, social media, designs and business software. <span class="lede-2">No coding required, no expertise needed, no experience needed.</span></p>
+    <p class="lede rise" style="--d:2">Websites, social media, designs and business software, done by your coworker.</p>
+    <ul class="lede-points rise" style="--d:2">
+      <li>No coding required</li>
+      <li>No expertise needed</li>
+      <li>No experience needed</li>
+    </ul>
     <div class="stats gold rise" style="--d:3"><div class="stat"><b>10X</b><span>the speed</span></div><span class="bar" aria-hidden="true">|</span><div class="stat"><b>10X</b><span>less the cost</span></div></div>
     <div class="cta rise" style="--d:4">
-      <a class="btn btn-primary btn-lg" href="https://chat.ndovesha.ai/signup" target="_blank" rel="noopener">Meet your AI coworker.<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary btn-lg" href="https://chat.ndovesha.ai/signup" target="_blank" rel="noopener">Try it for Free with 200 Credits<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -1290,7 +1298,7 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
 <section class="sheet problem on-light" id="problem" aria-labelledby="problem-title">
   <div class="sec-head reveal">
     <h2 class="h2" id="problem-title"><span class="ln">Too much to do.</span><span class="ln gold">Not enough hours.</span></h2>
-    <p class="sec-sub">Too many tasks, not enough time. <span class="ask" style="color:#003366!important">What if you had a coworker to handle it all?</span></p>
+    <p class="sec-sub">Important business tasks keep getting pushed aside, delayed and left unfinished. <span class="ask" style="color:#003366!important">What if you had a coworker to handle it all?</span></p>
   </div>
 
   <ul class="pairs" aria-label="Common business problems, and the AI coworker that handles each one">
