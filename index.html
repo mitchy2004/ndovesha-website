@@ -976,10 +976,10 @@ html{-webkit-tap-highlight-color:transparent}
 .pair .go{display:grid;place-items:center;color:var(--blue)}
 .pair .go svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
 .pair:hover .go svg{transform:translateX(4px)}
-.pair .role{gap:15px;background:var(--blue);color:#fff;font-weight:700}
-.pair .role svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pair:nth-child(even) .role{background:var(--gold);color:var(--blue)}
-.pair:nth-child(even) .role svg{stroke:var(--blue)}
+/* all four coworker cards are Savanna Gold with Deep Blue text and icons */
+.pair .role{gap:15px;background:var(--gold);color:var(--blue);font-weight:700}
+.pair .role>span{text-wrap:balance}
+.pair .role svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:780px) and (max-width:999px){
   .pair{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)}
   .pair .need,.pair .role{padding:12px 16px}
@@ -1361,7 +1361,7 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
 <!-- 3. PROBLEM -->
 <section class="sheet problem on-light" id="problem" aria-labelledby="problem-title">
   <div class="sec-head reveal">
-    <h2 class="h2" id="problem-title"><span class="ln">Too much to do.</span><span class="ln gold">Not enough hours.</span></h2>
+    <h2 class="h2" id="problem-title"><span class="ln">A Smarter Way to</span> <span class="ln gold">Grow Your Business</span></h2>
     <p class="sec-sub">Important business tasks keep getting pushed aside, delayed and left unfinished. <span class="ask" style="color:#003366!important">What if you had a coworker to handle it all?</span></p>
   </div>
 
@@ -1369,22 +1369,22 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
     <li class="pair reveal" style="--d:0">
       <span class="need"><i class="ring" aria-hidden="true"></i><span>My website is still "coming soon"</span></span>
       <span class="go" role="img" aria-label="handled by"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Website Designer</span></span>
+      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Launch a website in 5 minutes.</span></span>
     </li>
     <li class="pair reveal" style="--d:1">
       <span class="need"><i class="ring" aria-hidden="true"></i><span>I haven't posted in two weeks</span></span>
       <span class="go" role="img" aria-label="handled by"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l9 4V6L6 10z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M6 14l1.2 5h2.6L9 15.5"/></svg><span>Social Media Manager</span></span>
+      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l9 4V6L6 10z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M6 14l1.2 5h2.6L9 15.5"/></svg><span>Plan 30 days of content in 10 minutes.</span></span>
     </li>
     <li class="pair reveal" style="--d:2">
       <span class="need"><i class="ring" aria-hidden="true"></i><span>I need a flyer and a pitch deck</span></span>
       <span class="go" role="img" aria-label="handled by"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.6" cy="11.2" r="1"/><circle cx="10.6" cy="7.2" r="1"/><circle cx="15.2" cy="7.6" r="1"/></svg><span>Graphics Designer</span></span>
+      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.6" cy="11.2" r="1"/><circle cx="10.6" cy="7.2" r="1"/><circle cx="15.2" cy="7.6" r="1"/></svg><span>Create 5 branded designs in 3 minutes.</span></span>
     </li>
     <li class="pair reveal" style="--d:3">
       <span class="need"><i class="ring" aria-hidden="true"></i><span>I track stock in a notebook</span></span>
       <span class="go" role="img" aria-label="handled by"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
-      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Software Developer</span></span>
+      <span class="role"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span>Build an inventory system in less than an hour.</span></span>
     </li>
   </ul>
 
