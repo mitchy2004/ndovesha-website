@@ -253,12 +253,7 @@ button{font:inherit;color:inherit}
 .hero h1{margin:0;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.12;color:var(--blue);font-size:min(max(calc(var(--k) * 6.5),2rem),calc((100vw - var(--hl) - var(--gutter)) / 10.45))}
 .hero h1 .ln{display:block;white-space:nowrap}
 .lede{margin:max(24px,calc(var(--k) * 3.2)) 0 0;max-width:30em;font-size:max(1.2rem,calc(var(--k) * 1.51));line-height:1.65;color:#51657B;text-wrap:wrap}
-.stats{margin:max(14px,calc(var(--k) * 1.3)) 0 0;display:flex;align-items:center;justify-content:center;gap:clamp(18px,calc(var(--k) * 2),34px);color:var(--gold);white-space:nowrap}
-.stats .stat{display:flex;flex-direction:column;align-items:center;line-height:1.08}
-.stats b{font-weight:800;font-size:max(2.5rem,calc(var(--k) * 3.1));letter-spacing:-.02em}
-.stats .stat span{font-weight:700;font-size:max(1.05rem,calc(var(--k) * 1.35));letter-spacing:-.005em}
-.stats .bar{font-weight:300;font-size:max(3rem,calc(var(--k) * 4.2));line-height:1;opacity:.95}
-.hero .cta{margin-top:max(28px,calc(var(--k) * 2.53))}
+.hero .cta{margin-top:max(36px,calc(var(--k) * 3.3))}
 .hero .btn-lg{min-height:3.8em;padding:0 2.15em;gap:.9em;font-weight:700;font-size:max(1.05rem,calc(var(--k) * 1.155))}
 .hero .btn-lg .arr{width:.8em;height:.8em}
 @media (min-aspect-ratio:1/1) and (min-width:700px){.hero{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:center}.hero-inner{width:100%}}
@@ -965,10 +960,10 @@ html{-webkit-tap-highlight-color:transparent}
 /* ---------- hero headline: Title case, same size as the section titles ---------- */
 .hero h1{text-transform:none;font-size:var(--fs-h2-s);font-weight:700;line-height:1.08;letter-spacing:-.025em}
 .hero h1 .ln{white-space:normal;text-wrap:balance}
-.hero .lede{margin-top:max(18px,calc(var(--k) * 1.7))}
-/* "No coding required / No expertise needed / No experience needed": a short list in the same deep blue as the titles (--blue), with the same gold tick used in the coworker lists */
-.hero .lede-points{list-style:none;margin:max(12px,calc(var(--k) * 1.1)) 0 0;padding:0;display:grid;justify-items:start;gap:.5em;width:max-content;max-width:100%;color:var(--blue);font-size:var(--fs-p);font-weight:500;line-height:1.5}
-.hero .lede-points li{display:flex;align-items:center;gap:12px;text-align:left;color:var(--blue)}
+.hero .lede{margin-top:max(24px,calc(var(--k) * 2.3))}
+/* "No coding required / No expertise needed / No experience needed": one horizontal row (it wraps and stays centred on narrow screens), same deep blue as the titles (--blue), with the same gold tick used in the coworker lists */
+.hero .lede-points{list-style:none;margin:max(22px,calc(var(--k) * 2.1)) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6em clamp(20px,3vw,40px);max-width:100%;color:var(--blue);font-size:var(--fs-p);font-weight:500;line-height:1.5}
+.hero .lede-points li{display:flex;align-items:center;gap:10px;text-align:left;white-space:nowrap;color:var(--blue)}
 .hero .lede-points li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003366' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* ---------- 3. Problem -> coworker: the pasted list ---------- */
@@ -1010,6 +1005,43 @@ html{-webkit-tap-highlight-color:transparent}
 html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
 /* on phones the floating buttons sit at both bottom corners: leave room under the copyright line so they never cover it */
 @media (max-width:640px){.site-footer{padding-bottom:88px}}
+
+/* =====================================================================
+   Hero marquee: five capability cards (Websites, Marketing, Graphic Design,
+   Software Development, Writing) gliding under the call to action.
+   Every photo carries the same soft Deep Blue overlay: clear at the top so the
+   picture stays visible, deepening towards the bottom so the category label,
+   title and description stay easy to read.
+   ===================================================================== */
+.hero-marquee{--mq-gap:clamp(14px,1.8vw,22px);--mq-w:clamp(228px,21vw,316px);position:relative;z-index:1;margin:clamp(40px,5vw,64px) calc(var(--gutter) * -1) -36px;padding:0 0 36px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.hero-marquee::-webkit-scrollbar{display:none}
+/* phones: the three points get a little smaller so two sit side by side on each line instead of one per line */
+@media (max-width:480px){
+  .hero .lede-points{font-size:.9rem;gap:.5em 14px}
+  .hero .lede-points li{gap:7px}
+  .hero .lede-points li::before{width:18px;height:18px;background-size:10px}
+}
+.mq-track{display:flex;width:max-content;padding-left:var(--gutter)}
+.mq-group{display:flex;flex:none;gap:var(--mq-gap);margin:0;padding:0 var(--mq-gap) 0 0;list-style:none}
+
+/* Moving: the script copies the set, switches this on and sets --mq-shift (one set's width) and --mq-dur. Hover pauses it. */
+.hero-marquee.mq-on{overflow:hidden}
+.hero-marquee.mq-on .mq-track{padding-left:0;animation:mq-slide var(--mq-dur,60s) linear infinite;will-change:transform}
+@keyframes mq-slide{to{transform:translate3d(calc(var(--mq-shift,50%) * -1),0,0)}}
+@media (hover:hover){.hero-marquee.mq-on:hover .mq-track{animation-play-state:paused}}
+
+.mq-card{position:relative;isolation:isolate;flex:none;width:var(--mq-w);aspect-ratio:5/6;overflow:hidden;border-radius:var(--r-card);background:var(--blue-deep);box-shadow:0 0 0 1px rgba(0,51,102,.08),0 24px 36px -28px rgba(0,51,102,.55);color:#fff;text-align:left}
+.mq-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+
+/* The overlay: transparent Deep Blue rgba(0,51,102,0) at the top to rgba(0,25,55,.85) at the bottom. The top 28% stays untouched; the steps in between are an eased path between those two colours, and the layer has the card's own rounded corners. */
+.mq-card::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(0,51,102,0) 0%,rgba(0,51,102,0) 28%,rgba(0,47,94,.10) 40%,rgba(0,41,84,.30) 55%,rgba(0,35,73,.62) 72%,rgba(0,30,64,.78) 86%,rgba(0,25,55,.85) 100%)}
+
+.mq-pill{position:absolute;z-index:2;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 32px);padding:7px 14px 7px 11px;border-radius:999px;background:rgba(0,25,55,.76);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-weight:500;font-size:.85rem;line-height:1;white-space:nowrap}
+.mq-pill svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mq-copy{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 clamp(16px,1.6vw,22px) clamp(16px,1.6vw,22px);text-shadow:0 1px 14px rgba(0,25,55,.45)}
+/* one-line title and a two-line description in every card, so the text sits at the same height across the row */
+.mq-title{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.2;letter-spacing:-.015em;color:#fff}
+.mq-desc{margin:10px 0 0;padding-top:10px;min-height:calc(2.8em + 10px);border-top:1px solid rgba(255,255,255,.22);font-size:clamp(.86rem,.95vw,.95rem);line-height:1.4;color:rgba(255,255,255,.9)}
 </style>
 
 
@@ -1287,9 +1319,41 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
       <li>No expertise needed</li>
       <li>No experience needed</li>
     </ul>
-    <div class="stats gold rise" style="--d:3"><div class="stat"><b>10X</b><span>the speed</span></div><span class="bar" aria-hidden="true">|</span><div class="stat"><b>10X</b><span>less the cost</span></div></div>
-    <div class="cta rise" style="--d:4">
+    <div class="cta rise" style="--d:3">
       <a class="btn btn-primary btn-lg" href="https://chat.ndovesha.ai/signup" target="_blank" rel="noopener">Try it for Free with 200 Credits<svg class="arr" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Hero marquee: five cards, one per capability. The script below repeats the set so the row loops without a seam; without script (or with reduced motion) the row stays still and can be swiped. -->
+  <div class="hero-marquee rise" id="heroMarquee" style="--d:4">
+    <div class="mq-track">
+      <ul class="mq-group" aria-label="What Ndovesha can create for you">
+        <li class="mq-card">
+          <img src="marquee-websites.webp" alt="A skincare online store homepage with a hero banner, shipping benefits and product categories" width="640" height="768" decoding="async" draggable="false">
+          <span class="mq-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Websites</span>
+          <div class="mq-copy"><p class="mq-title">Websites &amp; Stores</p><p class="mq-desc">Business sites, online shops and landing pages.</p></div>
+        </li>
+        <li class="mq-card">
+          <img src="marquee-marketing.webp" alt="A Facebook post for a café's weekend brunch special, with a photo of avocado toast and a latte" width="640" height="768" decoding="async" draggable="false">
+          <span class="mq-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l9 4V6L6 10z"/><path d="M18.5 9a4.5 4.5 0 0 1 0 6"/><path d="M6 14l1.2 5h2.6L9 15.5"/></svg>Marketing</span>
+          <div class="mq-copy"><p class="mq-title">Social Media Posts</p><p class="mq-desc">Eye-catching posts and captions, ready to publish.</p></div>
+        </li>
+        <li class="mq-card">
+          <img src="marquee-graphic-design.webp" alt="A branded café flyer, business cards and social media graphics laid out on a wooden desk" width="640" height="768" decoding="async" draggable="false">
+          <span class="mq-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.6" cy="11.2" r="1"/><circle cx="10.6" cy="7.2" r="1"/><circle cx="15.2" cy="7.6" r="1"/></svg>Graphic Design</span>
+          <div class="mq-copy"><p class="mq-title">Flyers &amp; Branding</p><p class="mq-desc">Flyers, business cards and branded creatives.</p></div>
+        </li>
+        <li class="mq-card">
+          <img src="marquee-software.webp" alt="A sales CRM dashboard showing leads, deals, revenue, a sales performance chart and recent leads" width="640" height="768" decoding="async" draggable="false">
+          <span class="mq-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Software Development</span>
+          <div class="mq-copy"><p class="mq-title">Business Software</p><p class="mq-desc">CRMs, dashboards and tools built around your work.</p></div>
+        </li>
+        <li class="mq-card">
+          <img src="marquee-writing.webp" alt="A blog cover titled 10 Beauty Tips for Healthy, Glowing Skin, with a towel and skincare products" width="640" height="768" decoding="async" draggable="false">
+          <span class="mq-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Writing</span>
+          <div class="mq-copy"><p class="mq-title">Blogs &amp; Articles</p><p class="mq-desc">Clear, on-brand blog posts, articles and website copy.</p></div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
@@ -2257,6 +2321,40 @@ html:not(.js) .scroll-top-btn{opacity:1;visibility:visible;transform:none}
     });
     car.addEventListener('pointercancel', () => { sx = null; });
     car.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  })();
+
+  /* Hero marquee: the five cards glide past under the call to action and loop for ever.
+     The set is copied until the row is wider than the screen, then the row moves by exactly one set, so the loop never shows a seam.
+     With reduced motion (or without script) it stays still and can be swiped. Hover pauses it. Speed: change SPEED (pixels per second). */
+  (() => {
+    const mq = $('#heroMarquee');
+    if (!mq || reduce) return;
+    const track = $('.mq-track', mq), set = $('.mq-group', mq);
+    if (!track || !set) return;
+    const SPEED = 50;
+    let w = 0;
+    const build = () => {
+      $$('.mq-clone', track).forEach((n) => n.remove());
+      const sw = set.getBoundingClientRect().width;
+      if (!sw) return;
+      const copies = Math.ceil(mq.clientWidth / sw);   /* original + copies is always at least one screen plus one set wide */
+      for (let i = 0; i < copies; i++) {
+        const c = set.cloneNode(true);
+        c.classList.add('mq-clone');
+        c.removeAttribute('aria-label');
+        c.setAttribute('aria-hidden', 'true');
+        track.appendChild(c);
+      }
+      track.style.setProperty('--mq-shift', sw + 'px');
+      track.style.setProperty('--mq-dur', (sw / SPEED).toFixed(1) + 's');
+      mq.classList.add('mq-on');
+      w = mq.clientWidth;
+    };
+    build();
+    if ('ResizeObserver' in window) {
+      let t;
+      new ResizeObserver(() => { if (mq.clientWidth === w) return; clearTimeout(t); t = setTimeout(build, 150); }).observe(mq);
+    }
   })();
 
   /* Trusted logos: one continuous loop across two rows.
